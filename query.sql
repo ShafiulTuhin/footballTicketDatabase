@@ -1,4 +1,6 @@
---create database
+----------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+------------------------------Creating tables and inserting data-----------------------------------------
 create database footballTickets
 --Create tables
 --create users table
@@ -48,7 +50,10 @@ VALUES
 (2, 1, 'A-13', 'Confirmed', 150),
 (2, 1, 'A-14', 'Pending', 150),
 (3, 2, 'C-20', 'Pending', 120);
-
+------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------
+------------------------------Start answering the questions-------------------------------------------
+--Query 1: Retrieve all upcoming football matches belonging to the 'Champions League' 
 --Query 1: Retrieve all upcoming football matches belonging to the 'Champions League' 
 --where the match status is 'Available'.
 select match_id,fixture,base_ticket_price from matches 
@@ -57,7 +62,7 @@ and match_status = 'Available'
 
 --Query 2: Search for all users whose full names start with 'Tanvir' or contain the
 --phrase 'Haque' (case-insensitive).
-select full_name from users
+select full_name,email from users
 where full_name like 'Tanvir%' or full_name like '%Haque'
 
 --Query 3: Retrieve all booking records where the payment status is missing (NULL),
@@ -65,6 +70,7 @@ where full_name like 'Tanvir%' or full_name like '%Haque'
 select booking_id,
     user_id,
     match_id, coalesce(payment_status,'Action Required') as Payment_status from bookings
+  where payment_status is null
 
 --Query 4: Retrieve match booking details along with the User's full name 
 --and the scheduled Match fixture teams.
@@ -85,6 +91,13 @@ using(user_id)
 --Query 6: Find all ticket bookings where the total cost is strictly higher than 
 --the average cost of all ticket bookings.
   --select avg(total_cost) from bookings
-select booking_id,	match_id,	total_cost
+select booking_id,match_id,total_cost
 from bookings
 where total_cost > (select avg(total_cost) from bookings)
+
+--Query 7: Retrieve the top 2 most expensive matches sorted by base ticket price, 
+  --skipping the absolute highest premium match.
+select match_id,fixture,base_ticket_price
+from matches
+order by base_ticket_price desc
+limit 2 offset 1;
