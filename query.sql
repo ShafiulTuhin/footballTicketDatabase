@@ -1,18 +1,19 @@
 ----------------------------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------------------------
-------------------------------Creating tables and inserting data-----------------------------------------
+------------------------------------------Create database------------------------------------------------
 create database footballTickets
+------------------------------Creating tables and inserting data-----------------------------------------
 --Create tables
 create table users (
   user_id serial primary key,
   full_name varchar(255) not null,
   email varchar(255) unique,
-  role varchar(50) CHECK (role IN ('Football Fan', 'Ticket Manager', 'Admin')),
+  role varchar(50) check (role IN ('Football Fan', 'Ticket Manager', 'Admin')),
   phone_number text
 );
 
-INSERT INTO users (full_name, email, role, phone_number)
-VALUES 
+insert into users (full_name, email, role, phone_number)
+values 
 ('Tanvir Rahman', 'tanvir@mail.com', 'Football Fan', '+8801711111111'),
 ('Asif Haque', 'asif@mail.com', 'Football Fan', '+8801722222222'),
 ('Sajjad Rahman', 'sajjad@mail.com', 'Ticket Manager', '+8801733333333'),
@@ -23,11 +24,11 @@ create table matches (
   match_id int primary key,
   fixture varchar(255),
   tournament_category varchar(255),
-  base_ticket_price int CHECK (base_ticket_price >= 0),
-  match_status varchar(50) CHECK (match_status IN ('Available', 'Selling Fast', 'Sold Out'))
+  base_ticket_price int check (base_ticket_price >= 0),
+  match_status varchar(50) check (match_status IN ('Available', 'Selling Fast', 'Sold Out'))
 );
-INSERT INTO matches (match_id,fixture, tournament_category, base_ticket_price, match_status)
-VALUES
+insert into matches (match_id,fixture, tournament_category, base_ticket_price, match_status)
+values
 (101,'Real Madrid vs Barcelona', 'Champions League', 150, 'Available'),
 (102,'Man City vs Liverpool', 'Premier League', 120, 'Selling Fast'),
 (103,'Bayern Munich vs PSG', 'Champions League', 130, 'Available'),
@@ -40,22 +41,19 @@ create table bookings (
   user_id int references users(user_id),
   match_id int references matches(match_id),
   seat_number varchar(50),
-  payment_status varchar(50) CHECK (payment_status IN ('Confirmed', 'Pending')),
+  payment_status varchar(50) check (payment_status IN ('Confirmed', 'Pending')),
   total_cost int CHECK (total_cost >= 0) 
 )
 
 
-INSERT INTO bookings (booking_id,user_id, match_id, seat_number, payment_status, total_cost)
-VALUES
+insert into bookings (booking_id,user_id, match_id, seat_number, payment_status, total_cost)
+values
 (501,1, 101, 'A-12', 'Confirmed', 150),
 (502,1, 102, 'B-04', 'Confirmed', 120),
 (503,2, 101, 'A-13', 'Confirmed', 150),
 (504,2, 101, 'A-14', 'Pending', 150),
 (505,3, 102, 'C-20', 'Pending', 120);
 
-INSERT INTO bookings (booking_id,user_id, match_id, seat_number,  total_cost)
-VALUES
-(506, 1,104, 'A-19' ,250);
 ------------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------
 ------------------------------Start answering the questions-------------------------------------------
