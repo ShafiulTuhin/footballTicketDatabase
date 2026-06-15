@@ -8,7 +8,7 @@ create table users (
   user_id serial primary key,
   full_name varchar(255) not null,
   email varchar(255) unique,
-  role varchar(50) check (role IN ('Football Fan', 'Ticket Manager', 'Admin')),
+  role varchar(50) check (role IN ('Football Fan', 'Ticket Manager')),
   phone_number text
 );
 
@@ -25,7 +25,7 @@ create table matches (
   fixture varchar(255),
   tournament_category varchar(255),
   base_ticket_price int check (base_ticket_price >= 0),
-  match_status varchar(50) check (match_status IN ('Available', 'Selling Fast', 'Sold Out'))
+  match_status varchar(50) check (match_status IN ('Available', 'Selling Fast', 'Sold Out','Postponed'))
 );
 insert into matches (match_id,fixture, tournament_category, base_ticket_price, match_status)
 values
@@ -41,7 +41,7 @@ create table bookings (
   user_id int references users(user_id),
   match_id int references matches(match_id),
   seat_number varchar(50),
-  payment_status varchar(50) check (payment_status IN ('Confirmed', 'Pending')),
+  payment_status varchar(50) check (payment_status IN ('Confirmed', 'Pending','Cancelled','Refunded')),
   total_cost int CHECK (total_cost >= 0) 
 )
 
